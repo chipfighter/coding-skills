@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="coding-skills: 让编程 agent 守住工程的基本功 · Engineering basics for coding agents.">
 
-[![Skills](https://img.shields.io/badge/skills-6-16161D)](#skills) [![License: MIT](https://img.shields.io/badge/license-MIT-16161D)](LICENSE) [![Claude Code](https://img.shields.io/badge/Claude_Code-skills-E4533A)](#install) [![Codex](https://img.shields.io/badge/Codex-skills-E4533A)](#install)
+[![Skills](https://img.shields.io/badge/skills-7-16161D)](#skills) [![License: MIT](https://img.shields.io/badge/license-MIT-16161D)](LICENSE) [![Claude Code](https://img.shields.io/badge/Claude_Code-skills-E4533A)](#install) [![Codex](https://img.shields.io/badge/Codex-skills-E4533A)](#install)
 
 </div>
 
@@ -55,6 +55,13 @@
 写 skill、CLAUDE.md、AGENTS.md 的方法：触发描述怎么写，什么放正文、什么拆出去，每一步的完成标准，删掉模型本来就会做的话。<br>
 <sub>How to write skills, CLAUDE.md and AGENTS.md so agents take the same path every run: trigger wording, what to split out, completion criteria and pruning.</sub></td>
 </tr>
+<tr><td colspan="2"><b>全程</b> · <sub>Workflow</sub></td></tr>
+<tr>
+<td width="96" align="center"><img src="assets/frames/engineering-autonomy.svg" width="84" alt=""></td>
+<td><a href="skills/engineering-autonomy/SKILL.md"><b>engineering-autonomy</b></a> · 自治<br>
+接手跨模块改造、迁移或效果评测。先明确要保留的行为，反复失败时独立排查，最后用实际交付版本验收。<br>
+<sub>Coordinates complex changes, migrations and evaluations. Identifies what must keep working, seeks independent evidence when fixes fail and checks the delivered version.</sub></td>
+</tr>
 </table>
 
 <a id="install"></a>
@@ -68,6 +75,8 @@
 ```
 
 <sub>Or in English: “Install the skills from https://github.com/chipfighter/coding-skills”. Add names to install only some.</sub>
+
+在 Antigravity 中也可以使用 engineering-autonomy。将整个技能目录放在 `~/.gemini/config/skills/` 下。 <sub>For Antigravity, place the entire `engineering-autonomy` folder under `~/.gemini/config/skills/`.</sub>
 
 **手动装**：把 `skills/` 里要用的文件夹整个复制过去，然后重开一个会话。
 
@@ -94,7 +103,7 @@
 - `01` [aigc-skills](https://github.com/chipfighter/aigc-skills) — 把 AI 生图生视频，变成可以导演的事 · 9 个技能
 - `02` [video-skills](https://github.com/chipfighter/video-skills) — 用代码做有风格的短视频 · 2 个技能
 - `03` [design-skills](https://github.com/chipfighter/design-skills) — 界面和标志，先定方向再动手 · 2 个技能
-- `04` **coding-skills**（这里）— 让编程 agent 守住工程的基本功 · 6 个技能
+- `04` **coding-skills**（这里）— 让编程 agent 守住工程的基本功 · 7 个技能
 
 ## 许可 · License
 
