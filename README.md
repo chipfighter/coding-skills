@@ -6,9 +6,9 @@
 
 </div>
 
-和编程 agent 一起写代码时用的技能：动手前把需求问透，先写测试再写实现，调试先造一条能复现的命令，检查以后的 AI 会话还能不能接着维护，再把每次会话里你的纠正沉淀成规则。
+按任务选择需要的工程方法。保留产品决定，用实际场景验证测试、修复和架构取舍，方便下一次会话接手。
 
-<sub>Skills for writing code with coding agents: grill the requirements before any code, write the failing test first, debug from a command that reproduces the bug, check that future AI sessions can keep maintaining the codebase, and turn your corrections into rules.</sub>
+<sub>Choose engineering methods by task. Preserve product decisions and verify changes against real behavior so the next session can pick up the work.</sub>
 
 <a id="skills"></a>
 
@@ -19,41 +19,41 @@
 <tr>
 <td width="96" align="center"><img src="assets/frames/spec-grill.svg" width="84" alt=""></td>
 <td><a href="skills/spec-grill/SKILL.md"><b>spec-grill</b></a> · 追问<br>
-动手前把需求问透：按决策树一轮轮追问，每题带推荐答案；问完写成带验收条件的需求单，做完按它核对漏做、多做和做错。<br>
-<sub>Grills you on the requirements before any code, one round at a time with a recommended answer for each question, then checks the finished change against the agreed spec.</sub></td>
+澄清影响结果的取舍，必要时深入追问，交付时核对漏做、多做和做错。<br>
+<sub>Clarifies consequential choices and checks for missing, extra or incorrect behavior.</sub></td>
 </tr>
 <tr><td colspan="2"><b>实现</b> · <sub>Build</sub></td></tr>
 <tr>
 <td width="96" align="center"><img src="assets/frames/test-first.svg" width="84" alt=""></td>
 <td><a href="skills/test-first/SKILL.md"><b>test-first</b></a> · 测试<br>
-先写一个会失败的测试，再写刚好让它通过的代码；只测公开接口，期望值不照着代码算，替身只用在外部边界。<br>
-<sub>Red before green, one small slice at a time: tests through public interfaces, expected values from an independent source, mocks only at system boundaries.</sub></td>
+从契约或已知失败设计测试，独立推导期望值，核实失败原因，按场景采用测试先行。<br>
+<sub>Tests observable contracts with independent expectations and checks why a failing test fails.</sub></td>
 </tr>
 <tr>
 <td width="96" align="center"><img src="assets/frames/bug-diagnosis.svg" width="84" alt=""></td>
 <td><a href="skills/bug-diagnosis/SKILL.md"><b>bug-diagnosis</b></a> · 调试<br>
-先造一条能稳定复现 bug 的命令再找原因；缩小复现，列出能被证伪的猜测，一次只改一个变量，修好后补回归测试、清掉调试日志。<br>
-<sub>Builds a command that reproduces the bug before any guessing, then minimises it, ranks falsifiable hypotheses, changes one thing at a time and leaves a regression test.</sub></td>
+用失败样本、日志或可重复的操作定位问题，在原始场景下验证修复。<br>
+<sub>Uses failing samples, logs or reproducible checks to diagnose faults and retest the original scenario.</sub></td>
 </tr>
 <tr><td colspan="2"><b>检查</b> · <sub>Review</sub></td></tr>
 <tr>
 <td width="96" align="center"><img src="assets/frames/arch-review.svg" width="84" alt=""></td>
 <td><a href="skills/arch-review/SKILL.md"><b>arch-review</b></a> · 架构<br>
-检查一个代码项目是否解耦、以后的 AI 会话能不能持续维护和扩展它，出一份带证据、改法和执行顺序的报告。<br>
-<sub>Checks whether a codebase is decoupled enough for future AI sessions to keep maintaining it, and writes a report with evidence, fixes and an order of work.</sub></td>
+从改动证据、耦合和恢复成本判断是否拆分，给出验证办法。<br>
+<sub>Compares the cost of keeping or changing module boundaries and proposes verifiable fixes.</sub></td>
 </tr>
 <tr><td colspan="2"><b>沉淀</b> · <sub>Keep</sub></td></tr>
 <tr>
 <td width="96" align="center"><img src="assets/frames/session-retro.svg" width="84" alt=""></td>
 <td><a href="skills/session-retro/SKILL.md"><b>session-retro</b></a> · 复盘<br>
-做完一件事后复盘这次会话，把你的纠正、改过的要求和认可记成带适用范围的反馈；同类问题第二次出现，再提议写进 skill 或 AGENTS.md。<br>
-<sub>After a task, records your corrections and approvals as scoped feedback, and proposes a rule once the same issue comes back.</sub></td>
+按适用范围记录反馈，区分同一处返修与独立复现，有依据时再提议修改规则。<br>
+<sub>Records feedback in context, distinguishes repeated edits from independent recurrences and proposes changes when the evidence supports them.</sub></td>
 </tr>
 <tr>
 <td width="96" align="center"><img src="assets/frames/agent-doc-writing.svg" width="84" alt=""></td>
 <td><a href="skills/agent-doc-writing/SKILL.md"><b>agent-doc-writing</b></a> · 写法<br>
-写 skill、CLAUDE.md、AGENTS.md 的方法：触发描述怎么写，什么放正文、什么拆出去，每一步的完成标准，删掉模型本来就会做的话。<br>
-<sub>How to write skills, CLAUDE.md and AGENTS.md so agents take the same path every run: trigger wording, what to split out, completion criteria and pruning.</sub></td>
+让 skill、CLAUDE.md 和 AGENTS.md 保留能改善结果的约束、经验和验收依据。<br>
+<sub>Writes focused skill and project guidance and checks its effects against realistic tasks.</sub></td>
 </tr>
 <tr><td colspan="2"><b>全程</b> · <sub>Workflow</sub></td></tr>
 <tr>
@@ -96,11 +96,11 @@
 
 ## 需要什么 · Requirements
 
-- git，以及项目自己的构建、lint 和测试命令。技能不额外装依赖；项目还没有测试框架时，test-first 会先问你要不要加。<sub>git and the project's own build, lint and test commands. Nothing extra gets installed; test-first asks before adding a test framework.</sub>
+- 使用 Git 和项目已有的构建、检查与测试工具。<sub>Uses Git and the project's existing build and verification tools.</sub>
 
 ## 同系列 · Series
 
-- `01` [aigc-skills](https://github.com/chipfighter/aigc-skills) — 把 AI 生图生视频，变成可以导演的事 · 9 个技能
+- `01` [aigc-skills](https://github.com/chipfighter/aigc-skills) — 把 AI 生图生视频，变成可以导演的事 · 7 个技能
 - `02` [video-skills](https://github.com/chipfighter/video-skills) — 用代码做有风格的短视频 · 2 个技能
 - `03` [design-skills](https://github.com/chipfighter/design-skills) — 界面和标志，先定方向再动手 · 2 个技能
 - `04` **coding-skills**（这里）— 让编程 agent 守住工程的基本功 · 7 个技能
